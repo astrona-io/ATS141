@@ -6,6 +6,7 @@
 training:
   id: ATS141
   title: 'Docker Fundamentals: Multi-Container Apps'
+  maturity: alpha
   description: 'Course material for the Multi-Container Apps domain of Docker Fundamentals: user-defined
     networks and name resolution between containers, the Compose file, the Compose life cycle with env
     files, and good habits for images and containers.
@@ -69,6 +70,10 @@ modules:
     - Create a user-defined bridge network
     - Connect a running container to a second network
     - Reach one container from another by its name
+    tags:
+    - networking
+    - bridge-network
+    - dns
     resources:
     - name: Networking overview
       url: https://docs.docker.com/engine/network/
@@ -113,6 +118,10 @@ modules:
     - Write a Compose file with two services
     - Publish a port, mount a folder read-only and use a named volume
     - Start the services in order with depends_on
+    tags:
+    - compose
+    - volumes
+    - depends-on
     resources:
     - name: 'Compose file reference: services'
       url: https://docs.docker.com/reference/compose-file/services/
@@ -155,6 +164,10 @@ modules:
     - Set a Compose variable in .env and container variables in an env_file
     - Start a project and run a command in a service with docker compose exec
     - Remove a project with its named volumes
+    tags:
+    - compose
+    - environment-variables
+    - env-file
     resources:
     - name: Set environment variables within your container's environment
       url: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/
@@ -199,6 +212,11 @@ modules:
     - Pin an official base image by tag
     - Keep a secret out of the image and pass it at run time
     - Run the app as a non-root user
+    tags:
+    - dockerfile
+    - security
+    - secrets
+    - non-root
     resources:
     - name: Building best practices
       url: https://docs.docker.com/build/building/best-practices/
