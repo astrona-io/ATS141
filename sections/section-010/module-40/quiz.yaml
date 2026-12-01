@@ -1,0 +1,169 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats141-010-04
+course_id: ATS141
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Good Habits For Images And Hosts
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats141-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why base images are pinned.
+  source_readings:
+  - sections/section-010/module-40/course-010-pinned-official-images.md
+  prompt: Why is `FROM python` a problem in a Dockerfile?
+  options:
+  - id: a
+    text: It means `python:latest`, a tag that moves to every new release, so later builds can use a different image.
+    explanation: Correct. Pin an exact version such as `python:3.14.10-slim`.
+  - id: b
+    text: It is not an official image.
+    explanation: '`python` is an official image; the problem is the missing tag.'
+  - id: c
+    text: Docker refuses a `FROM` line without a tag.
+    explanation: Docker accepts it and uses `latest`.
+  correct_option: a
+  explanation: Without a tag, Docker uses `latest`, which the publisher moves with every release.
+- id: ats141-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pin an image by digest.
+  source_readings:
+  - sections/section-010/module-40/course-010-pinned-official-images.md
+  prompt: What is the difference between `python:3.14.10-slim` and `python@sha256:f57c…`?
+  options:
+  - id: a
+    text: A tag can be moved to another image; a digest is the hash of one image content and never changes.
+    explanation: Correct. The digest always names exactly the same image.
+  - id: b
+    text: The digest form is only for private registries.
+    explanation: Digests work for every image, official ones included.
+  - id: c
+    text: There is no difference; both are tags.
+    explanation: A digest is not a tag; it is computed from the content.
+  correct_option: a
+  explanation: '`docker image inspect --format ''{{index .RepoDigests 0}}''` prints the digest of a local image.'
+- id: ats141-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognize an official image.
+  source_readings:
+  - sections/section-010/module-40/course-010-pinned-official-images.md
+  prompt: Which image name refers to a Docker Official Image?
+  options:
+  - id: a
+    text: '`postgres:18.7-alpine`'
+    explanation: Correct. Official images have no account part in their name.
+  - id: b
+    text: '`someone/postgres:18.7-alpine`'
+    explanation: The part before the slash is a Docker Hub account; this is not an official image.
+  - id: c
+    text: '`postgres/official:18.7`'
+    explanation: This is a repository of an account named `postgres`, not the official image.
+  correct_option: a
+  explanation: '`postgres` is short for `docker.io/library/postgres`.'
+- id: ats141-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep secrets out of images.
+  source_readings:
+  - sections/section-010/module-40/course-020-no-secrets-and-non-root.md
+  prompt: A Dockerfile has `ENV API_TOKEN=s3cr3t`. Who can read the token?
+  options:
+  - id: a
+    text: Only the process inside the container.
+    explanation: The value is part of the image, readable without running it.
+  - id: b
+    text: Nobody, because Docker encrypts `ENV` values.
+    explanation: Docker does not encrypt `ENV` values.
+  - id: c
+    text: Everyone who has the image, for example with `docker image inspect`.
+    explanation: Correct. `ENV` values are stored in the image configuration.
+  correct_option: c
+  explanation: Pass secrets at run time with `--env-file` or `-e` instead.
+- id: ats141-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why a later delete does not remove a secret file.
+  source_readings:
+  - sections/section-010/module-40/course-020-no-secrets-and-non-root.md
+  prompt: A Dockerfile copies `token.env` with `COPY . .` and removes it with `RUN rm token.env` in the next step. Is the token gone from the image?
+  options:
+  - id: a
+    text: Yes. `rm` deletes it from every layer.
+    explanation: Each step adds a layer; it cannot change earlier layers.
+  - id: b
+    text: Yes, if the image is built with `-q`.
+    explanation: '`-q` only shortens the build output.'
+  - id: c
+    text: No. The file stays in the layer of the `COPY` step; only the final file system hides it.
+    explanation: Correct. Keep the file out of the build with `COPY app.py .` or `.dockerignore`.
+  correct_option: c
+  explanation: Layers are stacked; a delete in a later layer does not shrink or clean an earlier one.
+- id: ats141-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Run a container as a non-root user.
+  source_readings:
+  - sections/section-010/module-40/course-020-no-secrets-and-non-root.md
+  prompt: Which lines make a Debian-based Python image run its process as an ordinary user?
+  options:
+  - id: a
+    text: '`RUN useradd --create-home --uid 10001 app` and later `USER app`.'
+    explanation: Correct. The user must exist before `USER` switches to it.
+  - id: b
+    text: Only `USER app`.
+    explanation: Without creating the user, the container cannot start as `app`.
+  - id: c
+    text: '`EXPOSE 8000`, because high ports need no root.'
+    explanation: '`EXPOSE` documents a port; it does not change the user.'
+  correct_option: a
+  explanation: '`USER` sets the default user of later steps and of the container; `docker run --user` can still override it.'
+- id: ats141-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the right cleanup command.
+  source_readings:
+  - sections/section-010/module-40/course-030-keep-the-host-clean.md
+  prompt: What does `docker system prune` without options remove?
+  options:
+  - id: a
+    text: All images that no container uses, and all volumes.
+    explanation: That needs `-a` and `--volumes`.
+  - id: b
+    text: Running containers that use too much disk space.
+    explanation: Prune never removes running containers.
+  - id: c
+    text: Stopped containers, networks without a container, dangling images and unused build cache.
+    explanation: Correct. Volumes and tagged images stay.
+  correct_option: c
+  explanation: '`-a` adds all unused images, `--volumes` adds anonymous volumes; every prune asks first unless `-f` is given.'
+- id: ats141-010-04-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read Docker's disk usage.
+  source_readings:
+  - sections/section-010/module-40/course-030-keep-the-host-clean.md
+  prompt: Which command shows how much disk space images, containers, volumes and build cache use, and how much could be freed?
+  options:
+  - id: a
+    text: '`docker image ls --all`'
+    explanation: This lists images only, without the reclaimable space of the other types.
+  - id: b
+    text: '`docker system info`'
+    explanation: '`docker info` shows engine settings, not a usage summary by type.'
+  - id: c
+    text: '`docker system df`'
+    explanation: Correct. The `RECLAIMABLE` column shows what a cleanup could free.
+  correct_option: c
+  explanation: '`docker system df -v` lists every object with its size.'

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">How Compose turns compose.yaml into a project</title>
+  <desc id="desc">The Compose plugin reads compose.yaml with the project name demo-141-0201 and the service web. It sends API requests to the Docker daemon, which creates the network demo-141-0201_default and the container demo-141-0201-web-1 on it.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="40" width="190" height="150" rx="8" class="ask"/>
+  <text x="115" y="70" text-anchor="middle" class="code strong">compose.yaml</text>
+  <text x="40" y="100" class="code">name: demo-141-0201</text>
+  <text x="40" y="124" class="code">services:</text>
+  <text x="40" y="148" class="code">  web:</text>
+  <text x="40" y="172" class="code">    image: nginx...</text>
+  <path d="M210 115 H250" class="line"/>
+  <rect x="250" y="70" width="150" height="90" rx="8" class="box"/>
+  <text x="325" y="105" text-anchor="middle" class="strong">Compose plugin</text>
+  <text x="325" y="130" text-anchor="middle" class="code">docker compose up</text>
+  <path d="M400 115 H440" class="line"/>
+  <text x="420" y="105" text-anchor="middle" class="code">API</text>
+  <rect x="440" y="70" width="130" height="90" rx="8" class="blue"/>
+  <text x="505" y="110" text-anchor="middle" class="strong">dockerd</text>
+  <text x="505" y="134" text-anchor="middle" class="code">Docker Engine</text>
+  <path d="M570 100 L610 70" class="line"/>
+  <path d="M570 130 L610 160" class="line"/>
+  <rect x="610" y="35" width="210" height="60" rx="8" class="box"/>
+  <text x="715" y="60" text-anchor="middle">network</text>
+  <text x="715" y="82" text-anchor="middle" class="code">demo-141-0201_default</text>
+  <rect x="610" y="135" width="210" height="60" rx="8" class="ok"/>
+  <text x="715" y="160" text-anchor="middle">container</text>
+  <text x="715" y="182" text-anchor="middle" class="code">demo-141-0201-web-1</text>
+</svg>

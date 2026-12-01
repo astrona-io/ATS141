@@ -1,0 +1,150 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats141-010-01
+course_id: ATS141
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Networks And Name Resolution
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats141-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain name resolution on the default bridge network.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-default-bridge-network.md
+  prompt: Two containers were started with `docker run` and no `--network` option. One runs `wget http://beacon-141-0101` to reach the other. What happens?
+  options:
+  - id: a
+    text: The request works, because every Docker network resolves container names.
+    explanation: Only user-defined networks run Docker's DNS server for container names.
+  - id: b
+    text: The request works only if the port is published with `-p`.
+    explanation: Publishing a port is about traffic from outside Docker, not about names.
+  - id: c
+    text: The lookup fails with `bad address`, because the default bridge network has no name resolution between containers.
+    explanation: Correct. On the default bridge, containers only reach each other by IP address.
+  correct_option: c
+  explanation: The default bridge is a legacy network. Docker recommends user-defined networks, where names resolve.
+- id: ats141-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a user-defined network.
+  source_readings:
+  - sections/section-010/module-10/course-020-user-defined-networks.md
+  prompt: Which command creates a user-defined bridge network named `orbit-141-0101`?
+  options:
+  - id: a
+    text: '`docker network add orbit-141-0101`'
+    explanation: There is no `docker network add` command.
+  - id: b
+    text: '`docker run --network orbit-141-0101`'
+    explanation: '`--network` attaches a container to a network that must already exist.'
+  - id: c
+    text: '`docker network create orbit-141-0101`'
+    explanation: Correct. Without `--driver`, Docker Engine uses the `bridge` driver.
+  correct_option: c
+  explanation: '`docker network create` makes a new network with its own subnet; `docker network ls` lists it.'
+- id: ats141-010-01-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how Docker resolves container names.
+  source_readings:
+  - sections/section-010/module-10/course-020-user-defined-networks.md
+  prompt: A container on a user-defined network looks up another container's name. Which server answers?
+  options:
+  - id: a
+    text: The DNS server of the host, which reads `docker ps`.
+    explanation: The host's DNS server knows nothing about containers; Docker only forwards unknown names to it.
+  - id: b
+    text: Docker's embedded DNS server at `127.0.0.11`, which knows the containers on the shared networks.
+    explanation: Correct. Docker points `/etc/resolv.conf` of the container at it.
+  - id: c
+    text: The `/etc/hosts` file, which Docker rewrites on every container start.
+    explanation: On user-defined networks, names come from the embedded DNS server.
+  correct_option: b
+  explanation: The embedded DNS server answers names of containers on networks the asking container shares, and forwards other names to the host's DNS servers.
+- id: ats141-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use network aliases.
+  source_readings:
+  - sections/section-010/module-10/course-020-user-defined-networks.md
+  prompt: Which name can a client on the same user-defined network use to reach a container started with `--name relay-141-0101 --network-alias api`?
+  options:
+  - id: a
+    text: Only `api`, because the alias replaces the container name.
+    explanation: The container name keeps working; the alias is added.
+  - id: b
+    text: Only the image name, such as `busybox`.
+    explanation: Image names are never used for name resolution.
+  - id: c
+    text: Both `relay-141-0101` and `api`.
+    explanation: Correct. The alias is an extra name on that network.
+  correct_option: c
+  explanation: Each container is known by its name, plus any `--network-alias` on that network.
+- id: ats141-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Connect a running container to a network.
+  source_readings:
+  - sections/section-010/module-10/course-030-connect-and-inspect.md
+  prompt: The container `beacon-141-0101` runs on the default bridge. How do you attach it to `orbit-141-0101` without creating it again?
+  options:
+  - id: a
+    text: '`docker network connect orbit-141-0101 beacon-141-0101`'
+    explanation: Correct. The network comes first, then the container.
+  - id: b
+    text: '`docker network connect beacon-141-0101 orbit-141-0101`'
+    explanation: The arguments are swapped. Docker looks for a container named `orbit-141-0101` and fails.
+  - id: c
+    text: '`docker run --network orbit-141-0101 beacon-141-0101`'
+    explanation: This tries to start a new container from an image named `beacon-141-0101`.
+  correct_option: a
+  explanation: '`docker network connect` adds a network interface to a running container; its ID does not change.'
+- id: ats141-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Inspect the networks of a container.
+  source_readings:
+  - sections/section-010/module-10/course-030-connect-and-inspect.md
+  prompt: After `docker network connect`, how many IP addresses does a container that is on the default bridge and on one user-defined network have?
+  options:
+  - id: a
+    text: Two, one on each network.
+    explanation: Correct. A container gets one interface and one address per network.
+  - id: b
+    text: One, because the new network replaces the old one.
+    explanation: '`connect` adds a network; it does not remove the first one.'
+  - id: c
+    text: None until the container is restarted.
+    explanation: The interface is added to the running container at once.
+  correct_option: a
+  explanation: '`docker inspect` lists every network of a container with its address; `docker network inspect` lists the containers of a network.'
+- id: ats141-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a network.
+  source_readings:
+  - sections/section-010/module-10/course-030-connect-and-inspect.md
+  prompt: '`docker network rm orbit-141-0101` fails with `has active endpoints`. What do you do?'
+  options:
+  - id: a
+    text: Add `--force` to `docker network rm`.
+    explanation: There is no force option that removes a network with attached containers.
+  - id: b
+    text: Restart Docker Engine, which clears all endpoints.
+    explanation: Endpoints belong to containers; they come back with the containers.
+  - id: c
+    text: Remove or disconnect the containers attached to the network, then remove the network.
+    explanation: Correct. A network can only be removed when no container is attached.
+  correct_option: c
+  explanation: An endpoint is one container's connection to the network. Remove the containers first, then the network.

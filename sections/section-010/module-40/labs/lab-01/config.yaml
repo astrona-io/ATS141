@@ -1,0 +1,58 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-141-lab-010-04-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: pinned-base
+    description: The Dockerfile and the image habits-141-0401:1.0 use the pinned base image python:3.14.10-slim
+    type: file
+    source: vm/validate-pinned-base.sh
+    points: 1
+  - name: no-secret
+    description: The image holds no API token; the container habits-141-0401 gets it at run time and answers
+      on port 8084
+    type: file
+    source: vm/validate-no-secret.sh
+    points: 1
+  - name: non-root
+    description: The image sets a non-root USER and the container runs as that user
+    type: file
+    source: vm/validate-non-root.sh
+    points: 1

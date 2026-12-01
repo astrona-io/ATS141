@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The demo-141-0201 project with two services</title>
+  <desc id="desc">Host port 8080 goes to the web container demo-141-0201-web-1, which mounts the host folder ./html read-only on /usr/share/nginx/html. The web container reaches the cache container demo-141-0201-cache-1 by the name cache on port 6379 over the network demo-141-0201_default. The cache container keeps its files in the named volume demo-141-0201_cache-data on /data. depends_on starts cache first.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 2; }
+  </style>
+  <rect x="20" y="40" width="120" height="60" rx="8" class="box"/>
+  <text x="80" y="66" text-anchor="middle">host port</text>
+  <text x="80" y="88" text-anchor="middle" class="code">8080</text>
+  <path d="M140 70 H200" class="okline"/>
+  <rect x="180" y="20" width="460" height="160" rx="10" class="frame"/>
+  <text x="195" y="42" class="label">network demo-141-0201_default</text>
+  <rect x="210" y="60" width="170" height="80" rx="8" class="ok"/>
+  <text x="295" y="90" text-anchor="middle" class="strong">service web</text>
+  <text x="295" y="114" text-anchor="middle" class="code">...-web-1 :80</text>
+  <rect x="450" y="60" width="170" height="80" rx="8" class="blue"/>
+  <text x="535" y="90" text-anchor="middle" class="strong">service cache</text>
+  <text x="535" y="114" text-anchor="middle" class="code">...-cache-1 :6379</text>
+  <path d="M380 100 H450" class="okline"/>
+  <text x="415" y="92" text-anchor="middle" class="code good">cache</text>
+  <rect x="200" y="210" width="190" height="70" rx="8" class="ask"/>
+  <text x="295" y="238" text-anchor="middle">bind mount, read-only</text>
+  <text x="295" y="262" text-anchor="middle" class="code">./html</text>
+  <path d="M295 140 V210" class="line"/>
+  <rect x="440" y="210" width="190" height="70" rx="8" class="ask"/>
+  <text x="535" y="238" text-anchor="middle">named volume on /data</text>
+  <text x="535" y="262" text-anchor="middle" class="code">..._cache-data</text>
+  <path d="M535 140 V210" class="line"/>
+  <rect x="670" y="60" width="150" height="80" rx="8" class="box"/>
+  <text x="745" y="90" text-anchor="middle" class="strong">depends_on</text>
+  <text x="745" y="114" text-anchor="middle" class="code">cache, then web</text>
+</svg>

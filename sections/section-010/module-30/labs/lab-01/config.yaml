@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-141-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: env-port
+    description: .env sets WEB_PORT=8082 and the web service of notes-141-0301 answers on port 8082
+    type: file
+    source: vm/validate-env-port.sh
+    points: 1
+  - name: db-env
+    description: db.env sets POSTGRES_DB=notes and the db service runs with it
+    type: file
+    source: vm/validate-db-env.sh
+    points: 1
+  - name: table-created
+    description: The database notes has the table notes
+    type: file
+    source: vm/validate-table-created.sh
+    points: 1
+  - name: old-removed
+    description: The project old-141-0301 is gone, with its containers, network and volume
+    type: file
+    source: vm/validate-old-removed.sh
+    points: 1

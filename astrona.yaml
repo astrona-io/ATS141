@@ -1,0 +1,242 @@
+# Course manifest for ATS141 - Multi-Container Apps (Docker Fundamentals, ATP026).
+#
+# Docker Fundamentals has no certification exam: the certification block
+# names the course (code DOCKER), as in the Tekton track, with no domain,
+# weight or exam key. The domain weight is in ATP026 path.yaml.
+training:
+  id: ATS141
+  title: 'Docker Fundamentals: Multi-Container Apps'
+  maturity: alpha
+  description: 'Course material for the Multi-Container Apps domain of Docker Fundamentals: user-defined
+    networks and name resolution between containers, the Compose file, the Compose life cycle with env
+    files, and good habits for images and containers.
+
+    '
+  certification:
+    name: Docker Fundamentals
+    code: DOCKER
+    provider: Astrona
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Multi-Container Apps
+  description: 'Connect containers on user-defined networks, describe an app in a Compose file, run it
+    with docker compose, and keep images and hosts in good shape.
+
+    '
+  status: alpha
+  content:
+  - type: reading
+    title: Multi-Container Apps
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Networks And Name Resolution
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: The Default Bridge Network
+    path: sections/section-010/module-10/course-010-the-default-bridge-network.md
+  - type: reading
+    title: User-Defined Networks And Docker's DNS Server
+    path: sections/section-010/module-10/course-020-user-defined-networks.md
+  - type: reading
+    title: Connect, Inspect And Remove Networks
+    path: sections/section-010/module-10/course-030-connect-and-inspect.md
+  - type: reading
+    title: Connect Two Containers On A User-Defined Network — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Connect Two Containers On A User-Defined Network
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: multi-container-apps
+    task_kind: build
+    learning_goals:
+    - Create a user-defined bridge network
+    - Connect a running container to a second network
+    - Reach one container from another by its name
+    tags:
+    - networking
+    - bridge-network
+    - dns
+    resources:
+    - name: Networking overview
+      url: https://docs.docker.com/engine/network/
+    - name: Bridge network driver
+      url: https://docs.docker.com/engine/network/drivers/bridge/
+    - name: docker network create
+      url: https://docs.docker.com/reference/cli/docker/network/create/
+  - type: reading
+    title: Connect Two Containers On A User-Defined Network — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Networks And Name Resolution'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: The Compose File
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: From docker run To A Compose File
+    path: sections/section-010/module-20/course-010-from-docker-run-to-a-compose-file.md
+  - type: reading
+    title: Services, Images, Ports And Environment
+    path: sections/section-010/module-20/course-020-services-images-ports-environment.md
+  - type: reading
+    title: Volumes And depends_on
+    path: sections/section-010/module-20/course-030-volumes-and-depends-on.md
+  - type: reading
+    title: Write A Compose File With Two Services — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Write A Compose File With Two Services
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: multi-container-apps
+    task_kind: build
+    learning_goals:
+    - Write a Compose file with two services
+    - Publish a port, mount a folder read-only and use a named volume
+    - Start the services in order with depends_on
+    tags:
+    - compose
+    - volumes
+    - depends-on
+    resources:
+    - name: 'Compose file reference: services'
+      url: https://docs.docker.com/reference/compose-file/services/
+    - name: 'Compose file reference: volumes'
+      url: https://docs.docker.com/reference/compose-file/volumes/
+  - type: reading
+    title: Write A Compose File With Two Services — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: The Compose File'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Run An App With Docker Compose
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Start And Watch A Project
+    path: sections/section-010/module-30/course-010-start-and-watch-a-project.md
+  - type: reading
+    title: Work Inside And Remove A Project
+    path: sections/section-010/module-30/course-020-work-inside-and-remove-a-project.md
+  - type: reading
+    title: 'Environment Files: .env And env_file'
+    path: sections/section-010/module-30/course-030-env-files.md
+  - type: reading
+    title: Run A Compose Project With Environment Files — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Run A Compose Project With Environment Files
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: multi-container-apps
+    task_kind: build
+    learning_goals:
+    - Set a Compose variable in .env and container variables in an env_file
+    - Start a project and run a command in a service with docker compose exec
+    - Remove a project with its named volumes
+    tags:
+    - compose
+    - environment-variables
+    - env-file
+    resources:
+    - name: Set environment variables within your container's environment
+      url: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/
+    - name: Interpolation
+      url: https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/
+    - name: docker compose down
+      url: https://docs.docker.com/reference/cli/docker/compose/down/
+  - type: reading
+    title: Run A Compose Project With Environment Files — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Run An App With Docker Compose'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Good Habits For Images And Hosts
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Pinned Official Images
+    path: sections/section-010/module-40/course-010-pinned-official-images.md
+  - type: reading
+    title: No Secrets And A Non-Root User
+    path: sections/section-010/module-40/course-020-no-secrets-and-non-root.md
+  - type: reading
+    title: Keep The Host Clean
+    path: sections/section-010/module-40/course-030-keep-the-host-clean.md
+  - type: reading
+    title: Fix Three Problems In A Docker Project — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Fix Three Problems In A Docker Project
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: multi-container-apps
+    task_kind: troubleshooting
+    learning_goals:
+    - Pin an official base image by tag
+    - Keep a secret out of the image and pass it at run time
+    - Run the app as a non-root user
+    tags:
+    - dockerfile
+    - security
+    - secrets
+    - non-root
+    resources:
+    - name: Building best practices
+      url: https://docs.docker.com/build/building/best-practices/
+    - name: Build secrets
+      url: https://docs.docker.com/build/building/secrets/
+    - name: 'Dockerfile reference: USER'
+      url: https://docs.docker.com/reference/dockerfile/#user
+  - type: reading
+    title: Fix Three Problems In A Docker Project — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Good Habits For Images And Hosts'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70
