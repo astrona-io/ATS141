@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The life cycle of a Compose project</title>
+  <desc id="desc">docker compose up -d creates the network, the volume and the containers and starts them. stop and start keep the containers. docker compose down removes the containers and the network but keeps the named volume. docker compose down -v also removes the named volume.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .badline { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <rect x="20" y="110" width="160" height="80" rx="8" class="box"/>
+  <text x="100" y="145" text-anchor="middle" class="strong">nothing yet</text>
+  <text x="100" y="168" text-anchor="middle" class="code">compose.yaml</text>
+  <path d="M180 150 H260" class="line"/>
+  <text x="220" y="140" text-anchor="middle" class="code">up -d</text>
+  <rect x="260" y="90" width="230" height="120" rx="8" class="ok"/>
+  <text x="375" y="120" text-anchor="middle" class="strong">running</text>
+  <text x="375" y="145" text-anchor="middle" class="code">containers Up</text>
+  <text x="375" y="168" text-anchor="middle" class="code">network, volume</text>
+  <text x="375" y="191" text-anchor="middle" class="code">ps, logs, exec</text>
+  <rect x="300" y="10" width="150" height="50" rx="8" class="ask"/>
+  <text x="375" y="40" text-anchor="middle" class="code">stopped (Exited)</text>
+  <path d="M350 90 V60" class="line"/>
+  <path d="M400 60 V90" class="line"/>
+  <text x="340" y="80" text-anchor="end" class="code">stop</text>
+  <text x="410" y="80" class="code">start</text>
+  <path d="M490 120 H580" class="line"/>
+  <text x="535" y="110" text-anchor="middle" class="code">down</text>
+  <rect x="580" y="80" width="240" height="70" rx="8" class="ask"/>
+  <text x="700" y="108" text-anchor="middle">containers, network removed</text>
+  <text x="700" y="132" text-anchor="middle" class="code">volume kept</text>
+  <path d="M490 190 H580" class="badline"/>
+  <text x="535" y="180" text-anchor="middle" class="code">down -v</text>
+  <rect x="580" y="170" width="240" height="70" rx="8" class="drop"/>
+  <text x="700" y="198" text-anchor="middle">everything removed</text>
+  <text x="700" y="222" text-anchor="middle" class="code">volume and data gone</text>
+</svg>

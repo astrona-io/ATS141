@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-141-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: network-created
+    description: The user-defined bridge network shop-141-0101 exists
+    type: file
+    source: vm/validate-network-created.sh
+    points: 1
+  - name: api-connected
+    description: The running container api-141-0101, not a new one, is connected to shop-141-0101
+    type: file
+    source: vm/validate-api-connected.sh
+    points: 1
+  - name: client-on-network
+    description: The container client-141-0101 runs busybox:1.37.0 on shop-141-0101
+    type: file
+    source: vm/validate-client-on-network.sh
+    points: 1
+  - name: name-resolves
+    description: client-141-0101 gets the nginx page from http://api-141-0101
+    type: file
+    source: vm/validate-name-resolves.sh
+    points: 1

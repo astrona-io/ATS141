@@ -1,0 +1,150 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats141-010-02
+course_id: ATS141
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: The Compose File
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats141-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a Compose file describes.
+  source_readings:
+  - sections/section-010/module-20/course-010-from-docker-run-to-a-compose-file.md
+  prompt: What does a `compose.yaml` file describe?
+  options:
+  - id: a
+    text: The services of an application, with their images, ports, volumes and settings, which Compose turns into containers, a network and volumes.
+    explanation: Correct. Compose reads the file and creates the objects for you.
+  - id: b
+    text: The steps to build one image, like a Dockerfile.
+    explanation: Building one image is the job of a Dockerfile.
+  - id: c
+    text: A list of hosts that Docker should install itself on.
+    explanation: Compose runs an application on one Docker Engine; it does not install Docker.
+  correct_option: a
+  explanation: A Compose file replaces a series of `docker run`, `docker network create` and `docker volume create` commands with one description.
+- id: ats141-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognize the obsolete version key.
+  source_readings:
+  - sections/section-010/module-20/course-010-from-docker-run-to-a-compose-file.md
+  prompt: 'A Compose file starts with `version: "3.8"`. What does Compose v5 do?'
+  options:
+  - id: a
+    text: It refuses to start the project.
+    explanation: The key only causes a warning.
+  - id: b
+    text: It switches to the old file format 3.8.
+    explanation: Compose ignores the value.
+  - id: c
+    text: It warns that the attribute `version` is obsolete and ignores it.
+    explanation: Correct. Remove the line; current Compose files have no version key.
+  correct_option: c
+  explanation: The Compose Specification has no version key, and Compose warns about it.
+- id: ats141-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a port in a Compose file.
+  source_readings:
+  - sections/section-010/module-20/course-020-services-images-ports-environment.md
+  prompt: 'In `ports: ["8081:80"]`, which number is the port on the host?'
+  options:
+  - id: a
+    text: '`80`'
+    explanation: '`80` is the port inside the container.'
+  - id: b
+    text: Neither; Compose picks a random host port.
+    explanation: A random host port is only used when no host port is given.
+  - id: c
+    text: '`8081`'
+    explanation: Correct. The host port comes first, the container port second, as with `docker run -p`.
+  correct_option: c
+  explanation: The short port syntax is `HOST:CONTAINER`.
+- id: ats141-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Reach another service by name.
+  source_readings:
+  - sections/section-010/module-20/course-020-services-images-ports-environment.md
+  prompt: A project has the services `web` and `cache`. Which host name does `web` use to reach `cache`?
+  options:
+  - id: a
+    text: '`localhost`, because both run in the same project.'
+    explanation: Each service runs in its own container with its own `localhost`.
+  - id: b
+    text: The IP address of the host.
+    explanation: Services talk to each other directly on the project network.
+  - id: c
+    text: '`cache`, the service name, on the project''s default network.'
+    explanation: Correct. Compose creates a network for the project, and each service is reachable by its name.
+  correct_option: c
+  explanation: Compose attaches every service to `<project>_default`, where Docker's DNS server resolves service names.
+- id: ats141-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell bind mounts from named volumes.
+  source_readings:
+  - sections/section-010/module-20/course-030-volumes-and-depends-on.md
+  prompt: Which `volumes` entry of a service is a named volume?
+  options:
+  - id: a
+    text: '`./html:/usr/share/nginx/html:ro`'
+    explanation: A path that starts with `./` is a bind mount of a host folder.
+  - id: b
+    text: '`cache-data:/data`'
+    explanation: Correct. A name without a slash or dot refers to a volume in the top-level `volumes` section.
+  - id: c
+    text: '`/srv/html:/usr/share/nginx/html`'
+    explanation: An absolute host path is a bind mount.
+  correct_option: b
+  explanation: Named volumes must also be declared under the top-level `volumes:` key; bind mounts point at a host path.
+- id: ats141-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Declare a named volume.
+  source_readings:
+  - sections/section-010/module-20/course-030-volumes-and-depends-on.md
+  prompt: Compose stops with `service "web" refers to undefined volume html`. What is missing?
+  options:
+  - id: a
+    text: A top-level `volumes:` section that declares `html`, or `./html` if a bind mount was meant.
+    explanation: Correct. A named volume used by a service must be declared at the top level.
+  - id: b
+    text: The folder `html` on the host.
+    explanation: A missing host folder is not this error; the name is read as a named volume.
+  - id: c
+    text: A `depends_on` entry for the volume.
+    explanation: '`depends_on` lists services, not volumes.'
+  correct_option: a
+  explanation: Without `./`, Compose reads `html` as a volume name, and every named volume needs a top-level entry.
+- id: ats141-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what depends_on does.
+  source_readings:
+  - sections/section-010/module-20/course-030-volumes-and-depends-on.md
+  prompt: '`web` has `depends_on: [cache]`. What does Compose guarantee with this short form?'
+  options:
+  - id: a
+    text: It waits until the application in `cache` accepts connections.
+    explanation: 'Waiting for readiness needs a health check and `condition: service_healthy`.'
+  - id: b
+    text: It restarts `web` whenever `cache` fails.
+    explanation: Restarts are set with `restart`, not `depends_on`.
+  - id: c
+    text: It creates and starts `cache` before `web`.
+    explanation: Correct. The short form only sets the start order.
+  correct_option: c
+  explanation: Short `depends_on` orders the start; it does not wait for the application inside to be ready.

@@ -1,0 +1,150 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats141-010-03
+course_id: ATS141
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Run An App With Docker Compose
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats141-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start a Compose project in the background.
+  source_readings:
+  - sections/section-010/module-30/course-010-start-and-watch-a-project.md
+  prompt: Which command creates and starts all services of the project in the current folder and returns to the prompt?
+  options:
+  - id: a
+    text: '`docker compose start`'
+    explanation: '`start` only starts containers that already exist.'
+  - id: b
+    text: '`docker compose run`'
+    explanation: '`run` starts a one-off container for one service.'
+  - id: c
+    text: '`docker compose up -d`'
+    explanation: Correct. `-d` runs the containers in the background.
+  correct_option: c
+  explanation: '`up` creates what is missing and starts it; `-d` detaches.'
+- id: ats141-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of one service.
+  source_readings:
+  - sections/section-010/module-30/course-010-start-and-watch-a-project.md
+  prompt: How do you print the last five log lines of the `db` service?
+  options:
+  - id: a
+    text: '`docker compose logs db --tail 5`'
+    explanation: Correct. The service name limits the output, and `--tail` the number of lines.
+  - id: b
+    text: '`docker logs db --tail 5`'
+    explanation: '`docker logs` needs the container name, such as `board-141-0301-db-1`.'
+  - id: c
+    text: '`docker compose ps db --tail 5`'
+    explanation: '`ps` lists containers; it does not print logs.'
+  correct_option: a
+  explanation: '`docker compose logs` takes service names; add `-f` to follow new lines.'
+- id: ats141-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Run a command in a service.
+  source_readings:
+  - sections/section-010/module-30/course-020-work-inside-and-remove-a-project.md
+  prompt: How do you run `psql` inside the running container of the `db` service?
+  options:
+  - id: a
+    text: '`docker compose run db psql -U postgres`'
+    explanation: '`run` starts a new, separate container instead of using the running one.'
+  - id: b
+    text: '`docker exec db psql -U postgres`'
+    explanation: '`docker exec` needs the container name, not the service name.'
+  - id: c
+    text: '`docker compose exec db psql -U postgres`'
+    explanation: Correct. `exec` runs a command in the running container of a service.
+  correct_option: c
+  explanation: '`docker compose exec` finds the container by service name; add `-T` in scripts without a terminal.'
+- id: ats141-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a project with or without its volumes.
+  source_readings:
+  - sections/section-010/module-30/course-020-work-inside-and-remove-a-project.md
+  prompt: What does `docker compose down` without options keep?
+  options:
+  - id: a
+    text: The named volumes and the data in them.
+    explanation: Correct. Only `down -v` also removes named volumes.
+  - id: b
+    text: The containers, stopped.
+    explanation: '`down` removes the containers; `stop` would keep them.'
+  - id: c
+    text: The project network.
+    explanation: '`down` removes the network it created.'
+  correct_option: a
+  explanation: '`down` removes containers and networks; `down -v` also removes the named volumes.'
+- id: ats141-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use a .env file for interpolation.
+  source_readings:
+  - sections/section-010/module-30/course-030-env-files.md
+  prompt: '`compose.yaml` has `"${WEB_PORT:-8080}:80"` and `.env` in the project folder holds `WEB_PORT=8085`. Which host port does `web` get?'
+  options:
+  - id: a
+    text: '`8080`'
+    explanation: The default is used only when `WEB_PORT` is not set anywhere.
+  - id: b
+    text: '`8085`'
+    explanation: Correct. Compose reads `.env` and uses its value; the default only applies when the variable is unset or empty.
+  - id: c
+    text: A random port
+    explanation: A random port would only result from an empty value without a default.
+  correct_option: b
+  explanation: Compose replaces `${...}` with values from the shell or `.env`, and `:-` gives a default.
+- id: ats141-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know which value wins.
+  source_readings:
+  - sections/section-010/module-30/course-030-env-files.md
+  prompt: '`.env` sets `WEB_PORT=8085`, and you run `WEB_PORT=8086 docker compose config`. Which value does the output show?'
+  options:
+  - id: a
+    text: '`8085`, because `.env` always wins.'
+    explanation: '`.env` only fills in variables the shell does not set.'
+  - id: b
+    text: Neither; Compose reports a conflict.
+    explanation: Compose does not report a conflict; it uses the shell value.
+  - id: c
+    text: '`8086`, because a shell variable wins over `.env`.'
+    explanation: Correct. The shell environment has priority over `.env`.
+  correct_option: c
+  explanation: '`docker compose config` shows the model after interpolation, which makes such questions easy to check.'
+- id: ats141-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell .env from env_file.
+  source_readings:
+  - sections/section-010/module-30/course-030-env-files.md
+  prompt: A service needs `POSTGRES_PASSWORD` inside its container. Where does the variable go?
+  options:
+  - id: a
+    text: In `.env`, which Compose passes to every container.
+    explanation: '`.env` only feeds `${...}` in `compose.yaml`; its variables do not reach the containers.'
+  - id: b
+    text: In the `name:` key of the project.
+    explanation: '`name:` sets the project name.'
+  - id: c
+    text: In a file named by the service's `env_file`, or under `environment`.
+    explanation: Correct. These set variables in the container.
+  correct_option: c
+  explanation: '`.env` feeds Compose; `env_file` and `environment` feed the container.'
