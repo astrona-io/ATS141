@@ -194,7 +194,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 20m
     topic: multi-container-apps
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Pin an official base image by tag
     - Keep a secret out of the image and pass it at run time
